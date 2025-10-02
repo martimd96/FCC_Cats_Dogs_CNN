@@ -9,6 +9,7 @@ Original file is located at
 
 # Commented out IPython magic to ensure Python compatibility.
 import tensorflow as tf
+import random
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Dense, Conv2D, Flatten, Dropout, MaxPooling2D
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
@@ -19,6 +20,13 @@ from tensorflow.keras.models import load_model
 import os
 import numpy as np
 import matplotlib.pyplot as plt
+
+#seed
+SEED = 42 # seed value for reproducibility had "pass level" results with. Model may vary with different seeds.
+os.environ['PYTHONHASHSEED'] = str(SEED)
+random.seed(SEED)
+np.random.seed(SEED)
+tf.random.set_seed(SEED)
 
 # Get project files
 
